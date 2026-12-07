@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ร้านกาแฟต้นมะขาม</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9eff1;--ink:#16303a;--teal:#0e5a5f;--sun:#f0a81c;--card:#fff;--muted:#506871}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Sarabun,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:17px}
+h1,h2,h3{font-family:Prompt,system-ui,sans-serif;line-height:1.25}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 6vw}
+header b{font-family:Prompt,sans-serif;font-size:1.1rem}
+nav a{margin-left:20px;text-decoration:none;font-weight:600}
+nav a:hover{text-decoration:underline}
+.hero{background:var(--teal);color:#fff;padding:9vh 6vw 10vh;display:grid;gap:32px;grid-template-columns:1.3fr 1fr;align-items:center}
+.hero h1{font-size:clamp(2.2rem,6vw,4.2rem);font-weight:700}
+.hero p{max-width:34em;margin:18px 0 28px;color:#d4e8e8}
+.btn{display:inline-block;background:var(--sun);color:var(--ink);padding:12px 26px;border-radius:999px;font-weight:600;text-decoration:none}
+.btn:hover{background:#ffc247}
+.cup{justify-self:center;width:min(280px,70vw);aspect-ratio:1;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-size:7rem}
+section{padding:8vh 6vw}
+h2{font-size:clamp(1.6rem,4vw,2.3rem);margin-bottom:20px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.tabs button{font:inherit;font-weight:600;padding:8px 20px;border-radius:999px;border:2px solid var(--teal);background:transparent;color:var(--teal);cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--teal);color:#fff}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.item{background:var(--card);padding:18px 20px;border-radius:10px;display:flex;justify-content:space-between;gap:12px}
+.item small{display:block;color:var(--muted)}
+.item .p{font-family:Prompt,sans-serif;font-weight:700;color:var(--teal)}
+.info{background:var(--ink);color:#fff;display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.info h2{color:var(--sun)}
+.info td{padding:3px 24px 3px 0}
+footer{text-align:center;padding:24px;color:var(--muted);font-size:.9rem}
+@media(max-width:720px){.hero{grid-template-columns:1fr}.cup{display:none}nav a{margin-left:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <b>ต้นมะขาม คอฟฟี่</b>
+  <nav><a href="#menu">เมนู</a><a href="#visit">มาหาเรา</a></nav>
+</header>
+
+<main>
+<div class="hero">
+  <div>
+    <h1>กาแฟคั่วสดทุกเช้า<br>ใต้ต้นมะขามหน้าปากซอย</h1>
+    <p>เมล็ดจากดอยช้างและดอยแม่ฮ่องสอน คั่วเองทุกวันตอนตีห้า นั่งชิล ทำงาน หรือแวะซื้อกลับบ้านก็ได้</p>
+    <a class="btn" href="#menu">ดูเมนู</a>
+  </div>
+  <div class="cup" aria-hidden="true">☕</div>
+</div>
+
+<section id="menu">
+  <h2>เมนูแนะนำ</h2>
+  <div class="tabs" role="group" aria-label="หมวดเมนู">
+    <button aria-pressed="true" data-cat="all">ทั้งหมด</button>
+    <button aria-pressed="false" data-cat="coffee">กาแฟ</button>
+    <button aria-pressed="false" data-cat="other">ไม่ใช่กาแฟ</button>
+    <button aria-pressed="false" data-cat="bake">ของหวาน</button>
+  </div>
+  <div class="menu" id="list"></div>
+</section>
+
+<section class="info" id="visit">
+  <div>
+    <h2>เวลาเปิด</h2>
+    <table>
+      <tr><td>จันทร์–ศุกร์</td><td>07:00–18:00</td></tr>
+      <tr><td>เสาร์–อาทิตย์</td><td>08:00–20:00</td></tr>
+      <tr><td>วันหยุดนักขัตฤกษ์</td><td>ปิด</td></tr>
+    </table>
+  </div>
+  <div>
+    <h2>ที่ตั้ง</h2>
+    <p>123 ซอยสุขใจ ถนนตัวอย่าง<br>กรุงเทพฯ 10110<br>โทร 02-000-0000</p>
+  </div>
+</section>
+</main>
+
+<footer>© 2026 ต้นมะขาม คอฟฟี่ · เว็บตัวอย่าง</footer>
+
+<script>
+const items=[
+  ["อเมริกาโน่เย็น","กาแฟดำ เมล็ดคั่วกลาง",55,"coffee"],
+  ["ลาเต้ร้อน","เอสเปรสโซ่ นมสด",65,"coffee"],
+  ["ดริปดอยช้าง","กลิ่นผลไม้ เปรี้ยวนุ่ม",85,"coffee"],
+  ["ชาไทยนมสด","ชาเข้ม หวานน้อย",50,"other"],
+  ["โกโก้เข้มข้น","โกโก้แท้ ไม่ใส่ผง",60,"other"],
+  ["มัทฉะลาเต้","มัทฉะญี่ปุ่น นมโอ๊ต",75,"other"],
+  ["บราวนี่อบสด","เสิร์ฟอุ่น",70,"bake"],
+  ["ครัวซองต์เนย","อบเช้าวันนี้",65,"bake"]
+];
+const list=document.getElementById("list");
+function show(cat){
+  list.innerHTML="";
+  items.filter(i=>cat==="all"||i[3]===cat).forEach(i=>{
+    const d=document.createElement("div");
+    d.className="item";
+    const t=document.createElement("div");
+    const n=document.createElement("b");n.textContent=i[0];
+    const s=document.createElement("small");s.textContent=i[1];
+    t.append(n,s);
+    const p=document.createElement("span");p.className="p";p.textContent=i[2]+" ฿";
+    d.append(t,p);list.append(d);
+  });
+}
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  show(b.dataset.cat);
+}));
+show("all");
+</script>
+</body>
+</html>
